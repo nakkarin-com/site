@@ -258,3 +258,96 @@ dialog.pop[open]{animation:popin .22s ease-out}
 .cc-actions .btn{min-width:200px;font-size:17px;padding:12px 30px}
 .cc-actions .btn.ghost{background:transparent;border:1px solid var(--gold-l);color:var(--gold-l)}
 .cc-actions .btn.ghost:hover{background:rgba(228,203,160,.12)}
+
+/* =====================================================
+   สไลเดอร์ / คารูเซล (ลูกศรเลื่อนทีละภาพ)
+   ===================================================== */
+.sl-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.96);color:var(--navy);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(14,34,80,.18);display:grid;place-items:center;padding:0 0 3px;font-family:var(--sans)}
+.sl-btn:hover{background:var(--navy);color:#fff}
+.sl-btn.prev{left:-6px}.sl-btn.next{right:-6px}
+
+/* ผลงานก่อน-หลัง: ทีละภาพ */
+.slider{position:relative;max-width:620px;margin:0 auto}
+.sl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(14,34,80,.12)}
+.sl-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.slide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.sl-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.sl-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.sl-dots button.on{background:var(--gold);width:24px;border-radius:9px}
+@media(max-width:700px){.sl-btn.prev{left:4px}.sl-btn.next{right:4px}.sl-btn{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.sl-track{scroll-behavior:auto}}
+
+/* บริการ: การ์ดแบบ pro1 เลื่อนด้วยลูกศร */
+.car{position:relative;padding:0 26px}
+.car .sl-btn.prev{left:-4px}.car .sl-btn.next{right:-4px}
+.svc{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px;gap:18px}
+.svc::-webkit-scrollbar{display:none}
+.svc .card{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;border-radius:20px;box-shadow:0 6px 20px rgba(14,34,80,.08)}
+.svc .card .ph{border-radius:0;background:#f4f6fb}
+.svc .card .ph img{aspect-ratio:4/5;object-fit:cover;object-position:top}
+.card-b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 18px 20px}
+.card-b p{min-height:3.2em}
+.card .more{margin-top:12px;align-self:stretch;background:var(--navy);color:#fff;border-radius:999px;padding:9px 0;font-size:14px;font-weight:400}
+.card:hover .more{background:var(--gold)}
+@media(max-width:860px){.svc .card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:520px){.svc .card{flex-basis:100%}.car{padding:0 14px}}
+
+/* หมอด้านล่างหน้าบริการ */
+.why-doc{background:linear-gradient(180deg,#0e2250,#08163a);color:#fff;padding:56px 0 0;overflow:hidden}
+.why-doc .wrap{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:end;max-width:960px}
+.wd-txt{padding-bottom:56px}
+.wd-txt small{letter-spacing:.2em;color:var(--gold-l)}
+.wd-txt h2{color:#fff;text-align:left;font-size:clamp(28px,4vw,40px);margin:4px 0}
+.wd-txt p{color:var(--gold-l);margin-bottom:20px}
+.wd-img img{width:100%;height:auto;border-radius:20px 20px 0 0;border:1px solid rgba(228,203,160,.5);border-bottom:0}
+@media(max-width:760px){.why-doc .wrap{grid-template-columns:1fr;text-align:center}.wd-txt{padding-bottom:0}.wd-txt h2{text-align:center}.wd-img{max-width:300px;margin:0 auto}}
+
+/* เกี่ยวกับเรา: รูปหมอวงกลม + รูป 5 เหตุผล */
+.doc{width:min(300px,100%)}
+.doc .ph.doc-photo{width:260px;height:260px;border-radius:50%;margin:0 auto;border:4px solid var(--gold-l);box-shadow:0 10px 28px rgba(14,34,80,.18);background:#fff}
+.doc .ph.doc-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.25);transform-origin:50% 28%}
+.doc h3{margin-top:16px}
+.reason-img{max-width:1000px;margin:40px auto 0}
+.reason-img img{width:100%;height:auto;border-radius:18px;box-shadow:0 12px 34px rgba(14,34,80,.14)}
+
+/* สาระน่ารู้: การ์ดแยกแต่ละหัวข้อ */
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.acard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(14,34,80,.14)}
+.acard .ph{border-radius:2px;background:#f4f6fb}
+.acard .ph img{aspect-ratio:1/1;object-fit:cover}
+.acard-b{padding:12px 6px 8px;display:flex;flex-direction:column;flex:1;text-align:left}
+.acard h3{font-size:16px;line-height:1.5}
+.acard .ex{font-size:13.5px;color:var(--mute);margin-top:8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.acard .more{margin-top:auto;padding-top:10px;font-size:13px;color:var(--gold)}
+@media(max-width:1000px){.agrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.agrid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:480px){.agrid{grid-template-columns:1fr}}
+.art-b{text-align:left}
+.art-b h3{text-align:center;margin-bottom:12px}
+.art-b .body{display:grid;gap:10px;font-size:15px;color:var(--ink)}
+.art-b .body h4{font-weight:500;color:var(--navy)}
+.art-b .body ul{padding-left:20px}
+.art-b .btn{display:block;width:fit-content;margin-left:auto;margin-right:auto}
+dialog.art-pop{width:min(620px,94vw)}
+
+/* บริการ: ภาพการ์ดเป็นกราฟิกสำเร็จรูป แสดงเต็มใบ ข้อความซ่อนไว้ให้ป๊อปอัพ/โปรแกรมอ่านหน้าจอ */
+.svc .card{background:transparent;border:0;box-shadow:none;border-radius:20px;overflow:visible}
+.svc .card .ph{border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(14,34,80,.14);transition:transform .2s,box-shadow .2s}
+.svc .card:hover{transform:none;box-shadow:none}
+.svc .card:hover .ph{transform:translateY(-4px);box-shadow:0 14px 30px rgba(14,34,80,.22)}
+.svc .card .ph img{aspect-ratio:auto;object-fit:contain}
+.svc .card-b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;white-space:nowrap}
+.svc .card:first-child{margin-left:auto}.svc .card:last-child{margin-right:auto}
+.car.nonav .sl-btn{display:none}
+.car.nonav{padding:0 2px}
+.svc .card{position:relative}
+
+/* ผลงานก่อน-หลัง: แสดง 4 ภาพ เลื่อนทีละภาพ (มือถือ 2 ภาพ) */
+.slider{max-width:1040px;padding:0 24px}
+.sl-track{box-shadow:none;background:transparent;border-radius:0;gap:0}
+.slide{flex:0 0 25%;scroll-snap-align:start;padding:0 6px}
+.slide img{border-radius:12px;box-shadow:0 6px 18px rgba(14,34,80,.12)}
+.slider .sl-btn.prev{left:-8px}.slider .sl-btn.next{right:-8px}
+@media(max-width:700px){.slider{padding:0 18px}.slide{flex-basis:50%}.slider .sl-btn.prev{left:-4px}.slider .sl-btn.next{right:-4px}}

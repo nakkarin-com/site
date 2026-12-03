@@ -1,0 +1,36 @@
+/* theme.css — ธีมสีกลางของทั้งเว็บไซต์ (ตามหน้า services) — โหลดต่อจาก style.css */
+.theme{
+  --navy:#061D3C; --navy-d:#03152D; --gold:#C9A66B; --gold-l:#E3CFA6;
+  --bg:#F7F5F0; --card:#FFFFFF; --line:#E4DFD3;
+  --nv:#061D3C; --nv-d:#03152D; --gd:#C9A66B; --gd-t:#9A7640; --cream:#F7F5F0; --wh:#FFFFFF;
+  background:var(--cream);
+}
+/* Navigation Bar */
+.theme header{background:var(--nv);backdrop-filter:none;border-bottom:1px solid rgba(201,166,107,.28)}
+.theme .logo{color:#fff}
+.theme .logo small{color:var(--gd)}
+.theme .nav ul a{color:#fff}
+.theme .nav ul a:hover{color:var(--gd)}
+.theme .nav ul a.on{color:var(--gd);border-bottom-color:var(--gd)}
+.theme .nav .tel{color:#fff}
+.theme .burger{color:#fff;border-color:rgba(255,255,255,.4)}
+@media(max-width:860px){
+  .theme .nav ul.open{background:var(--nv);border-bottom:1px solid rgba(201,166,107,.28)}
+  .theme .nav ul.open a{border-bottom-color:rgba(255,255,255,.14)}
+}
+/* ปุ่ม */
+.theme .btn.gold{background:var(--gd);color:var(--nv-d)}
+.theme .btn.gold:hover{background:#d6b57d}
+.theme .btn.line{color:var(--nv);border-color:var(--nv)}
+/* พื้นหลังส่วนต่าง ๆ */
+.theme .hero{background:linear-gradient(180deg,#EFEBE1,var(--cream))}
+.theme .hero-banner{background:var(--cream)}
+.theme .contact-sec{background:var(--cream)}
+.theme #about,.theme #articles,.theme #results{background:var(--cream)!important}
+.theme .trust{background:var(--nv)}
+.theme .cc,.theme .info{background:linear-gradient(180deg,var(--nv),var(--nv-d))}
+.theme .cta{background:var(--nv-d);border-top:1px solid rgba(201,166,107,.3)}
+.theme .cta p{color:var(--gd)}
+.theme footer{background:var(--nv-d);border-top:1px solid rgba(201,166,107,.18)}
+.theme footer h4{color:var(--gd)}
+.theme footer .copy{border-top-color:rgba(201,166,107,.2)}

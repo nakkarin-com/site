@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body class="theme">
 
 <!-- ============ เมนูบน (Navbar) — ใช้เหมือนกันทุกหน้า ============
      ถ้าแก้เมนู ต้องแก้ครบทั้ง 5 ไฟล์ (index/about/services/articles/contact)
@@ -52,16 +53,16 @@
   </div>
 </div>
 
-<!-- ผลลัพธ์ Before & After: เพิ่ม/ลดกล่องได้โดยคัดลอกบรรทัด <div class="ph"> -->
+<!-- ผลลัพธ์ Before & After: สไลเดอร์เลื่อนทีละภาพ ด้วยลูกศร/ปัดนิ้ว/จุดด้านล่าง เพิ่มภาพโดยคัดลอก <div class="slide"> -->
 <section id="results">
   <div class="wrap">
     <h2>ผลลัพธ์ที่เปลี่ยน...อย่างเป็นธรรมชาติ</h2>
     <p class="sub">ตัวอย่างผลงานจริงของคนไข้</p>
-    <div class="ba">
-      <div class="ph"><img src="images/016.jpg" alt="ผลงานก่อน-หลัง"></div><div class="ph"><img src="images/017.jpg" alt="ผลงานก่อน-หลัง"></div>
-      <div class="ph"><img src="images/018.jpg" alt="ผลงานก่อน-หลัง"></div><div class="ph"><img src="images/019.jpg" alt="ผลงานก่อน-หลัง"></div>
-      <div class="ph"><img src="images/020.jpg" alt="ผลงานก่อน-หลัง"></div><div class="ph"><img src="images/021.jpg" alt="ผลงานก่อน-หลัง"></div>
-      <div class="ph"><img src="images/023.jpg" alt="ผลงานก่อน-หลัง"></div><div class="ph"><img src="images/022.jpg" alt="ผลงานก่อน-หลัง"></div>
+    <div class="slider" id="ba" aria-roledescription="carousel" aria-label="ผลงานก่อน-หลัง">
+      <button class="sl-btn prev" type="button" aria-label="ภาพก่อนหน้า">&#8249;</button>
+      <div class="sl-track"><div class="slide"><img src="images/018.jpg" alt="ผลงานก่อน-หลัง 1" loading="lazy"></div><div class="slide"><img src="images/019.jpg" alt="ผลงานก่อน-หลัง 2" loading="lazy"></div><div class="slide"><img src="images/020.jpg" alt="ผลงานก่อน-หลัง 3" loading="lazy"></div><div class="slide"><img src="images/021.jpg" alt="ผลงานก่อน-หลัง 4" loading="lazy"></div><div class="slide"><img src="images/021.1.jpg" alt="ผลงานก่อน-หลัง 5" loading="lazy"></div><div class="slide"><img src="images/022.jpg" alt="ผลงานก่อน-หลัง 6" loading="lazy"></div><div class="slide"><img src="images/023.jpg" alt="ผลงานก่อน-หลัง 7" loading="lazy"></div><div class="slide"><img src="images/024.jpg" alt="ผลงานก่อน-หลัง 8" loading="lazy"></div></div>
+      <button class="sl-btn next" type="button" aria-label="ภาพถัดไป">&#8250;</button>
+      <div class="sl-dots"></div>
     </div>
   </div>
 </section>
@@ -86,5 +87,25 @@
   </div>
 </footer>
 
+
+<script>
+(function(){
+  var root=document.getElementById('ba'); if(!root)return;
+  var tr=root.querySelector('.sl-track'), sl=[].slice.call(tr.children), dots=root.querySelector('.sl-dots');
+  function w(){return sl[0].getBoundingClientRect().width}
+  function vis(){return Math.max(1,Math.round(tr.clientWidth/w()))}
+  function last(){return sl.length-vis()}
+  function idx(){return Math.round(tr.scrollLeft/w())}
+  function go(i){var l=last();i=i>l?0:(i<0?l:i);tr.scrollTo({left:i*w(),behavior:'smooth'})}
+  function build(){dots.innerHTML='';for(var i=0;i<=last();i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','เลื่อนไปภาพที่ '+(i+1));b.addEventListener('click',function(){go(i)});dots.appendChild(b)})(i)}mark()}
+  function mark(){var i=Math.min(idx(),last());[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
+  tr.addEventListener('scroll',mark);
+  root.querySelector('.prev').addEventListener('click',function(){go(idx()-1)});
+  root.querySelector('.next').addEventListener('click',function(){go(idx()+1)});
+  root.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(idx()-1);if(e.key==='ArrowRight')go(idx()+1)});
+  window.addEventListener('resize',build);
+  root.tabIndex=0; build();
+})();
+</script>
 </body>
 </html>

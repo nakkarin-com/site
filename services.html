@@ -7,10 +7,12 @@
 <meta name="description" content="เสริมจมูก แก้จมูก เสริมคาง ราคาและเทคนิค">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+Thai:wght@500;700&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="services.css">
 </head>
-<body>
+<body class="theme page-services">
 
 <!-- ============ เมนูบน (Navbar) — ใช้เหมือนกันทุกหน้า ============
      ถ้าแก้เมนู ต้องแก้ครบทั้ง 5 ไฟล์ (index/about/services/articles/contact)
@@ -27,56 +29,93 @@
 </header>
 
 <main>
-<!-- ============ 5) บริการของเรา ============
-     แยกเป็น 3 กลุ่ม: บริการหลัก / จมูก (ตามวัสดุรองปลาย) / คาง
-     ราคาตามไฟล์ หน้า 7-8  📷 รูปรีวิวผลงานแต่ละการ์ดใส่ใน .ph
-     กดที่การ์ดเพื่อเปิดป๊อปอัพรายละเอียด (สคริปต์ท้ายไฟล์) ในป๊อปอัพมีปุ่มไปหน้าติดต่อ -->
-<section id="services" style="background:#fff">
-  <div class="wrap">
-    <h2>บริการของเรา</h2>
-    <p class="sub">เสริม/แก้จมูก รองปลายด้วยเนื้อเยื่อเทียม หลังหู หรือก้นกบ · Semi open · เสริมคางแผลนอก/แผลใน<br>แตะที่บริการเพื่อดูรายละเอียด</p>
-
-    <h3 class="group">บริการหลัก</h3>
-    <div class="svc">
-      <div class="card"><div class="ph"><img src="images/008.jpg" alt="เสริมจมูกใหม่"></div><div class="card-b">
-        <h3>เสริมจมูกใหม่</h3><p>ความสวยที่ลงตัว เริ่มจากการเลือกทรงจมูกที่เหมาะกับตัวเอง</p>
-        <div class="pr"><small>เริ่มต้น </small>12,900.-</div></div></div>
-      <div class="card"><div class="ph"><img src="images/013.jpg" alt="แก้จมูก"></div><div class="card-b">
-        <h3>แก้จมูก</h3><p>ไม่ต้องตามเทรนด์จนลืมความเป็นตัวเอง มาออกแบบจมูกที่ใช่ไปด้วยกัน</p>
-        <div class="pr"><small>เริ่มต้น </small>18,900.-</div></div></div>
-      <div class="card"><div class="ph"><img src="images/009.jpg" alt="เสริมคาง"></div><div class="card-b">
-        <h3>เสริมคาง</h3><p>เติมความมั่นใจให้ใบหน้า ด้วยคางทรงสวยที่เหมาะกับคุณ</p>
-        <div class="pr"><small>เริ่มต้น </small>12,900.-</div></div></div>
+<!-- ============ บริการของเรา (ตามแบบอ้างอิง) ============
+     3 กลุ่ม: บริการหลัก / จมูก (ตามวัสดุรองปลาย) / คาง — แต่ละกลุ่มใช้เลย์เอาต์ "ข้อความซ้าย + การ์ด 3 ใบ + ลูกศรเลื่อน"
+     การ์ดคือภาพกราฟิกสำเร็จรูปในโฟลเดอร์ images/ ; สไตล์หน้านี้อยู่ใน services.css
+     กดที่การ์ดเพื่อเปิดป๊อปอัพรายละเอียด (สคริปต์ท้ายไฟล์) -->
+<section id="services" class="programs" aria-labelledby="svc-title">
+  <h1 class="sr" id="svc-title">บริการของเรา</h1>
+    <div class="prog">
+      <div class="prog-in">
+        <div class="prog-txt">
+          <small>MAIN SERVICES</small>
+          <h2>บริการหลัก</h2>
+          <p>บริการยอดนิยม ที่ออกแบบมาเพื่อคุณโดยเฉพาะ:</p>
+        </div>
+        <div class="car"><button class="sl-btn prev" type="button" aria-label="ก่อนหน้า">&#8249;</button><div class="svc">
+        <div class="card"><div class="ph"><img src="images/008.jpg" alt="เสริมจมูกใหม่"></div><div class="card-b">
+          <h3>เสริมจมูกใหม่</h3><p>ความสวยที่ลงตัว เริ่มจากการเลือกทรงจมูกที่เหมาะกับตัวเอง</p>
+          <div class="pr"><small>เริ่มต้น </small>12,900.-</div></div></div>
+        <div class="card"><div class="ph"><img src="images/013.jpg" alt="แก้จมูก"></div><div class="card-b">
+          <h3>แก้จมูก</h3><p>ไม่ต้องตามเทรนด์จนลืมความเป็นตัวเอง มาออกแบบจมูกที่ใช่ไปด้วยกัน</p>
+          <div class="pr"><small>เริ่มต้น </small>18,900.-</div></div></div>
+        <div class="card"><div class="ph"><img src="images/009.jpg" alt="เสริมคาง"></div><div class="card-b">
+          <h3>เสริมคาง</h3><p>เติมความมั่นใจให้ใบหน้า ด้วยคางทรงสวยที่เหมาะกับคุณ</p>
+          <div class="pr"><small>เริ่มต้น </small>12,900.-</div></div></div>
+        </div><button class="sl-btn next" type="button" aria-label="ถัดไป">&#8250;</button></div>
+      </div>
     </div>
+    <div class="prog">
+      <div class="prog-in">
+        <div class="prog-txt">
+          <small>NOSE PROGRAMS</small>
+          <h2>จมูก: ซิลิโคนเนื้อนิ่มบิดได้ แยกตามวัสดุรองปลาย</h2>
+          <p>เลือกวัสดุรองปลายได้ตามความเหมาะสม: เนื้อเยื่อเทียม หลังหู หรือก้นกบ</p>
 
-    <h3 class="group">จมูก: ซิลิโคนเนื้อนิ่มบิดได้ แยกตามวัสดุรองปลาย</h3>
-    <div class="svc">
-      <div class="card"><div class="ph"><img src="images/010.jpg" alt="เสริมจมูกใหม่"></div><div class="card-b">
-        <h3>เสริมจมูกใหม่</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อเทียม</p>
-        <div class="pr">18,900.-</div></div></div>
-      <div class="card"><div class="ph"><img src="images/005.jpg" alt="เสริมจมูกใหม่"></div><div class="card-b">
-        <h3>เสริมจมูกใหม่</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อหลังหู</p>
-        <div class="pr">22,900.-</div></div></div>
-      <div class="card"><div class="ph"><img src="images/012.jpg" alt="เสริมจมูกใหม่"></div><div class="card-b">
-        <h3>เสริมจมูกใหม่</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อก้นกบ</p>
-        <div class="pr">30,900.-</div></div></div>
-      <div class="card"><div class="ph"><img src="images/014.jpg" alt="แก้จมูก"></div><div class="card-b">
-        <h3>แก้จมูก</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อหลังหู</p>
-        <div class="pr">28,900.-</div></div></div>
-      <div class="card"><div class="ph"><img src="images/015.jpg" alt="แก้จมูก"></div><div class="card-b">
-        <h3>แก้จมูก</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อก้นกบ</p>
-        <div class="pr">36,900.-</div></div></div>
+        </div>
+        <div class="car"><button class="sl-btn prev" type="button" aria-label="ก่อนหน้า">&#8249;</button><div class="svc">
+        <div class="card"><div class="ph"><img src="images/010.jpg" alt="เสริมจมูกใหม่"></div><div class="card-b">
+          <h3>เสริมจมูกใหม่</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อเทียม</p>
+          <div class="pr">18,900.-</div></div></div>
+        <div class="card"><div class="ph"><img src="images/005.jpg" alt="เสริมจมูกใหม่"></div><div class="card-b">
+          <h3>เสริมจมูกใหม่</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อหลังหู</p>
+          <div class="pr">22,900.-</div></div></div>
+        <div class="card"><div class="ph"><img src="images/012.jpg" alt="เสริมจมูกใหม่"></div><div class="card-b">
+          <h3>เสริมจมูกใหม่</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อก้นกบ</p>
+          <div class="pr">30,900.-</div></div></div>
+        <div class="card"><div class="ph"><img src="images/014.jpg" alt="แก้จมูก"></div><div class="card-b">
+          <h3>แก้จมูก</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อหลังหู</p>
+          <div class="pr">28,900.-</div></div></div>
+        <div class="card"><div class="ph"><img src="images/015.jpg" alt="แก้จมูก"></div><div class="card-b">
+          <h3>แก้จมูก</h3><p>ซิลิโคนเนื้อนิ่มบิดได้ · รองปลายเนื้อเยื่อก้นกบ</p>
+          <div class="pr">36,900.-</div></div></div>
+        </div><button class="sl-btn next" type="button" aria-label="ถัดไป">&#8250;</button></div>
+      </div>
     </div>
+    <div class="prog">
+      <div class="prog-in">
+        <div class="prog-txt">
+          <small>CHIN PROGRAMS</small>
+          <h2>คาง</h2>
+          <p>เสริมคางแผลนอก / แผลใน คางทรงสวยรับใบหน้า</p>
+        </div>
+        <div class="car"><button class="sl-btn prev" type="button" aria-label="ก่อนหน้า">&#8249;</button><div class="svc">
+        <div class="card"><div class="ph"><img src="images/006.jpg" alt="เสริมคางแผลนอก"></div><div class="card-b">
+          <h3>เสริมคางแผลนอก</h3><p>คางทรงสวยที่เหมาะกับคุณ</p>
+          <div class="pr">12,990.-</div></div></div>
+        <div class="card"><div class="ph"><img src="images/007.jpg" alt="เสริมคางแผลใน"></div><div class="card-b">
+          <h3>เสริมคางแผลใน</h3><p>คางสวยรับใบหน้า</p>
+          <div class="pr">15,990.-</div></div></div>
+        </div><button class="sl-btn next" type="button" aria-label="ถัดไป">&#8250;</button></div>
+      </div>
+    </div>
+</section>
 
-    <h3 class="group">คาง</h3>
-    <div class="svc">
-      <div class="card"><div class="ph"><img src="images/006.jpg" alt="เสริมคางแผลนอก"></div><div class="card-b">
-        <h3>เสริมคางแผลนอก</h3><p>คางทรงสวยที่เหมาะกับคุณ</p>
-        <div class="pr">12,990.-</div></div></div>
-      <div class="card"><div class="ph"><img src="images/007.jpg" alt="เสริมคางแผลใน"></div><div class="card-b">
-        <h3>เสริมคางแผลใน</h3><p>คางสวยรับใบหน้า</p>
-        <div class="pr">15,990.-</div></div></div>
-    </div>
+<!-- ============ WHY CHOOSE: รูปหมอตัดพื้นหลัง ซ้อนทับขอบระหว่างสองส่วน ============ -->
+<section class="why-nop" aria-labelledby="why-t">
+  <div class="wn-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="gl1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C9A66B" stop-opacity="0"/><stop offset=".45" stop-color="#C9A66B" stop-opacity=".95"/><stop offset="1" stop-color="#C9A66B" stop-opacity=".15"/></linearGradient>
+        <linearGradient id="gl2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C9A66B" stop-opacity="0"/><stop offset=".6" stop-color="#C9A66B" stop-opacity=".55"/><stop offset="1" stop-color="#C9A66B" stop-opacity=".1"/></linearGradient>
+      </defs>
+      <path d="M330 232 C 470 40, 700 -10, 1210 70" fill="none" stroke="url(#gl1)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+      <path d="M1000 232 C 1070 130, 1130 90, 1210 80" fill="none" stroke="url(#gl2)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </div>
+  <div class="wn-in">
+    <div class="wn-txt"><small>WHY CHOOSE</small><h2 id="why-t">DR.NOP CLINIC</h2><p>ทำไมลูกค้าจึงไว้วางใจเรา</p></div>
+    <div class="wn-doc"><img src="images/doctor-cutout.png" alt="นพ. นพรัตน์ ลอดวิชัย (หมอนพ)" width="627" height="976" loading="lazy"></div>
   </div>
 </section>
 </main>
@@ -133,6 +172,20 @@
     c.addEventListener('keydown',function(e){
       if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}
     });
+  });
+  document.querySelectorAll('.car').forEach(function(c){
+    var t=c.querySelector('.svc'),pv=c.querySelector('.prev'),nx=c.querySelector('.next');
+    function gap(){return parseFloat(getComputedStyle(t).columnGap)||18}
+    function step(){var k=t.children[0];return k?k.getBoundingClientRect().width+gap():300}
+    function chk(){ /* ลูกศรแสดงเสมอ — จางลงเมื่อถึงปลายทาง */
+      var max=t.scrollWidth-t.clientWidth;
+      pv.setAttribute('aria-disabled',t.scrollLeft<=2?'true':'false');
+      nx.setAttribute('aria-disabled',t.scrollLeft>=max-2?'true':'false');
+    }
+    chk();t.addEventListener('scroll',chk,{passive:true});
+    window.addEventListener('resize',chk);window.addEventListener('load',chk);
+    pv.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'})});
+    nx.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'})});
   });
   document.getElementById('pop-x').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
