@@ -94,10 +94,20 @@
 .page-services .wn-txt h2{font:600 max(22px,calc(var(--u) * 19))/1.2 'Cormorant Garamond','Noto Serif Thai',serif;letter-spacing:.06em;color:var(--wh);text-align:left;margin:calc(var(--u) * 8) 0 calc(var(--u) * 6)}
 .page-services .wn-txt p{font-size:max(13px,calc(var(--u) * 11));color:rgba(255,255,255,.88);margin:0}
 /* รูปหมอ: ยื่นขึ้นไปทับส่วนโปรแกรม 33u, ตัดท้ายภาพที่ขอบล่างของ section */
+.page-services .wn-in{position:static}
 .page-services .wn-doc{
-  position:absolute;right:calc(var(--u) * 103);top:calc(var(--u) * -33);
+  position:absolute;right:max(0px,calc(17% - var(--u) * 109.5));top:calc(var(--u) * -33);
   width:calc(var(--u) * 219);height:calc(var(--u) * 203);overflow:hidden;pointer-events:none
 }
+/* ชื่อแพทย์ (กรอบเหลือง): อยู่ซ้ายของรูปหมอ ชิดขอบล่าง */
+.page-services .wn-name{
+  position:absolute;bottom:calc(var(--u) * 16);right:max(calc(var(--u) * 225),calc(17% + var(--u) * 109.5 + var(--u) * 24));
+  text-align:right;color:var(--wh);z-index:3
+}
+.page-services .wn-name .en{display:block;font:600 max(13px,calc(var(--u) * 14))/1.2 'Cormorant Garamond',serif;letter-spacing:.14em;color:var(--gd)}
+.page-services .wn-name .th{display:block;margin-top:calc(var(--u) * 6);font:500 max(15px,calc(var(--u) * 16))/1.3 var(--sans)}
+.page-services .wn-name .lic{display:block;margin-top:calc(var(--u) * 4);font-size:max(12px,calc(var(--u) * 11));color:rgba(255,255,255,.75);letter-spacing:.06em}
+@media(max-width:600px){.page-services .wn-name{right:auto;left:16px;text-align:left;max-width:55%}}
 .page-services .wn-doc img{display:block;width:100%;height:auto;max-width:none}
 
 /* ---------- แถบนัดหมาย + ท้ายเว็บ ให้เข้าโทนเดียวกับหน้านี้ ---------- */
